@@ -1,0 +1,7 @@
+#restaurants-map {
+    height: 70vh;
+    min-height: 450px;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #dee2e6;
+}

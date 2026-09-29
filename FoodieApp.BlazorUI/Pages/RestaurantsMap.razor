@@ -1,0 +1,276 @@
+@page "/restaurants/map"
+@implements IAsyncDisposable
+@using FoodieApp.Domain.Enums
+@inject IRestaurantService RestaurantService
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Restaurant Map - FoodieApp</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-geo-alt"></i> Restaurant Map</h1>
+    <a class="btn btn-outline-primary" href="/restaurants">
+        <i class="bi bi-list"></i> Back to List
+    </a>
+</div>
+
+@if (isLoading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-3 text-muted">Loading map and geocoding addresses...</p>
+    </div>
+}
+else if (!restaurants.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-building"></i>
+        <h3>No Restaurants Yet</h3>
+        <p class="text-muted">No restaurants available to display on the map.</p>
+    </div>
+}
+else
+{
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3 mb-md-0">
+            <label class="form-label" for="cuisineFilter">Filter by cuisine</label>
+            <InputSelect id="cuisineFilter" class="form-select" @bind-Value="SelectedCuisine">
+                <option value="">All cuisines</option>
+                @foreach (var cuisine in Enum.GetValues<Cuisine>())
+                {
+                    <option value="@cuisine">@GetCuisineDisplayName(cuisine)</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="col-md-4 mb-3 mb-md-0">
+            <label class="form-label" for="zipCodeFilter">Filter by zip code</label>
+            <input id="zipCodeFilter" class="form-control" @bind="SelectedZipCode" @bind:event="oninput" placeholder="e.g., 98109" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="nameFilter">Filter by restaurant name</label>
+            <input id="nameFilter" class="form-control" @bind="SelectedRestaurantName" @bind:event="oninput" placeholder="e.g., Smokey's" />
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-4">
+        <button type="button" class="btn btn-outline-secondary" @onclick="ClearFilters">
+            <i class="bi bi-x-circle"></i> Clear All Filters
+        </button>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(errorMessage))
+    {
+        <div class="alert alert-warning" role="alert">
+            @errorMessage
+        </div>
+    }
+
+    @if (!FilteredRestaurants.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-funnel"></i>
+            <h3>No Matching Restaurants</h3>
+            <p class="text-muted">No restaurants match the selected filters.</p>
+        </div>
+    }
+    else
+    {
+        <div id="restaurants-map"></div>
+    }
+}
+
+@code {
+    private List<RestaurantDto> restaurants = new();
+    private bool isLoading = true;
+    private bool isMapInitializing;
+    private bool isMapInitialized;
+    private bool shouldRenderMap;
+    private string selectedCuisine = string.Empty;
+    private string selectedZipCode = string.Empty;
+    private string selectedRestaurantName = string.Empty;
+    private string errorMessage = string.Empty;
+
+    private string SelectedCuisine
+    {
+        get => selectedCuisine;
+        set
+        {
+            if (selectedCuisine == value)
+            {
+                return;
+            }
+
+            selectedCuisine = value;
+            shouldRenderMap = true;
+        }
+    }
+
+    private string SelectedZipCode
+    {
+        get => selectedZipCode;
+        set
+        {
+            if (selectedZipCode == value)
+            {
+                return;
+            }
+
+            selectedZipCode = value;
+            shouldRenderMap = true;
+        }
+    }
+
+    private string SelectedRestaurantName
+    {
+        get => selectedRestaurantName;
+        set
+        {
+            if (selectedRestaurantName == value)
+            {
+                return;
+            }
+
+            selectedRestaurantName = value;
+            shouldRenderMap = true;
+        }
+    }
+
+    private IEnumerable<RestaurantDto> FilteredRestaurants
+    {
+        get
+        {
+            var filtered = restaurants.AsEnumerable();
+
+            if (!string.IsNullOrWhiteSpace(selectedCuisine))
+            {
+                filtered = filtered.Where(r => r.Cuisine.ToString().Equals(selectedCuisine, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(selectedZipCode))
+            {
+                filtered = filtered.Where(r => r.ZipCode.Contains(selectedZipCode.Trim(), StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(selectedRestaurantName))
+            {
+                filtered = filtered.Where(r => r.Name.Contains(selectedRestaurantName.Trim(), StringComparison.OrdinalIgnoreCase));
+            }
+
+            return filtered;
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadRestaurantsAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (isLoading || isMapInitializing || !shouldRenderMap)
+        {
+            return;
+        }
+
+        var filteredRestaurants = FilteredRestaurants.ToList();
+
+        if (!filteredRestaurants.Any())
+        {
+            if (isMapInitialized)
+            {
+                await JSRuntime.InvokeVoidAsync("foodieMap.disposeMap", "restaurants-map");
+                isMapInitialized = false;
+            }
+
+            shouldRenderMap = false;
+            return;
+        }
+
+        isMapInitializing = true;
+
+        try
+        {
+            var mapRestaurants = filteredRestaurants.Select(r => new
+            {
+                r.Name,
+                Cuisine = r.Cuisine.ToString(),
+                FullAddress = GetFullAddress(r),
+                r.Website
+            });
+
+            var result = await JSRuntime.InvokeAsync<MapRenderResult>("foodieMap.initializeMap", "restaurants-map", mapRestaurants);
+            isMapInitialized = true;
+            shouldRenderMap = false;
+
+            if (result.GeocodedCount < result.TotalCount)
+            {
+                errorMessage = $"Mapped {result.GeocodedCount} of {result.TotalCount} restaurants. Some addresses could not be geocoded.";
+            }
+            else
+            {
+                errorMessage = string.Empty;
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Unable to load map: {ex.Message}";
+        }
+        finally
+        {
+            isMapInitializing = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (isMapInitialized)
+        {
+            await JSRuntime.InvokeVoidAsync("foodieMap.disposeMap", "restaurants-map");
+        }
+    }
+
+    private async Task LoadRestaurantsAsync()
+    {
+        try
+        {
+            restaurants = await RestaurantService.GetAllAsync();
+            shouldRenderMap = restaurants.Any();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Unable to load restaurants: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private static string GetFullAddress(RestaurantDto restaurant)
+    {
+        return $"{restaurant.StreetAddress}, {restaurant.City}, {restaurant.State} {restaurant.ZipCode}";
+    }
+
+    private static string GetCuisineDisplayName(Cuisine cuisine)
+    {
+        return cuisine switch
+        {
+            Cuisine.IceCream => "Ice Cream",
+            _ => cuisine.ToString()
+        };
+    }
+
+    private void ClearFilters()
+    {
+        selectedCuisine = string.Empty;
+        selectedZipCode = string.Empty;
+        selectedRestaurantName = string.Empty;
+        shouldRenderMap = true;
+    }
+
+    private sealed class MapRenderResult
+    {
+        public int TotalCount { get; set; }
+        public int GeocodedCount { get; set; }
+    }
+}

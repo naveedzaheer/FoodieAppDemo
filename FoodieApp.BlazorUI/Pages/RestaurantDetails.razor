@@ -1,0 +1,110 @@
+@page "/restaurants/{id}"
+@using FoodieApp.Domain.Enums
+@inject IRestaurantService RestaurantService
+@inject NavigationManager Navigation
+
+<PageTitle>Restaurant Details - FoodieApp</PageTitle>
+
+@if (isLoading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+    </div>
+}
+else if (restaurant == null)
+{
+    <div class="alert alert-warning">Restaurant not found</div>
+}
+else
+{
+    <div class="mb-4">
+        <button class="btn btn-secondary" @onclick="GoBack">
+            <i class="bi bi-arrow-left"></i> Back to Restaurants
+        </button>
+    </div>
+
+    <div class="card restaurant-card">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">@restaurant.Name</h2>
+                <div>
+                    <button class="btn btn-sm btn-light me-2" @onclick="EditRestaurant">
+                        <i class="bi bi-pencil"></i> Edit
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-3">
+                        <strong>Cuisine:</strong>
+                        <span class="mb-3">@restaurant.Cuisine</span>
+                    </p>
+                    <p class="mb-3">
+                        <strong><i class="bi bi-geo-alt-fill text-danger"></i> Address:</strong><br />
+                        @GetFullAddress(restaurant)
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    @if (!string.IsNullOrEmpty(restaurant.Website))
+                    {
+                        <p class="mb-3">
+                            <strong><i class="bi bi-globe"></i> Website:</strong><br />
+                            <a href="@restaurant.Website" target="_blank">@restaurant.Website</a>
+                        </p>
+                    }
+                    @if (!string.IsNullOrEmpty(restaurant.FeedbackText))
+                    {
+                        <p class="mb-3">
+                            <strong><i class="bi bi-chat-left-text"></i> Feedback:</strong><br />
+                            @restaurant.FeedbackText
+                        </p>
+                    }
+                    <p class="text-muted small mb-0">
+                        <strong>Added:</strong> @restaurant.CreatedUtc.ToShortDateString()<br />
+                        <strong>Updated:</strong> @restaurant.UpdatedUtc.ToShortDateString()
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public string Id { get; set; } = "";
+
+    private RestaurantDto? restaurant;
+    private bool isLoading = true;
+
+    private string GetCuisineDisplayName(Cuisine cuisine)
+    {
+        return cuisine switch
+        {
+            Cuisine.IceCream => "Ice Cream",
+            _ => cuisine.ToString()
+        };
+    }
+
+    private static string GetFullAddress(RestaurantDto restaurant)
+    {
+        return $"{restaurant.StreetAddress}, {restaurant.City}, {restaurant.State} {restaurant.ZipCode}";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        restaurant = await RestaurantService.GetByIdAsync(Id);
+        isLoading = false;
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/restaurants");
+    }
+
+    private void EditRestaurant()
+    {
+        Navigation.NavigateTo($"/restaurants/edit/{Id}");
+    }
+}

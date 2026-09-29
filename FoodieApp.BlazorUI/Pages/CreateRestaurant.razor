@@ -1,0 +1,118 @@
+@page "/restaurants/create"
+@using FoodieApp.Domain.Enums
+@inject IRestaurantService RestaurantService
+@inject NavigationManager Navigation
+
+<PageTitle>Create Restaurant - FoodieApp</PageTitle>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="bi bi-plus-circle"></i> Add New Restaurant</h3>
+            </div>
+            <div class="card-body">
+                <EditForm Model="@model" OnValidSubmit="HandleSubmit">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary class="alert alert-danger" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Restaurant Name *</label>
+                        <InputText class="form-control" @bind-Value="model.Name" placeholder="e.g., The Italian Kitchen" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Cuisine Type *</label>
+                        <InputSelect class="form-select" @bind-Value="model.Cuisine">
+                            <option value="">-- Select Cuisine Type --</option>
+                            @foreach (var cuisine in Enum.GetValues<Cuisine>())
+                            {
+                                <option value="@cuisine">@GetCuisineDisplayName(cuisine)</option>
+                            }
+                        </InputSelect>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Street Address *</label>
+                        <InputText class="form-control" @bind-Value="model.StreetAddress" placeholder="e.g., 123 Main St" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-5 mb-3">
+                            <label class="form-label">City *</label>
+                            <InputText class="form-control" @bind-Value="model.City" placeholder="e.g., Seattle" />
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">State *</label>
+                            <InputText class="form-control" @bind-Value="model.State" placeholder="e.g., WA" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Zip Code *</label>
+                            <InputText class="form-control" @bind-Value="model.ZipCode" placeholder="e.g., 98101" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Website (Optional)</label>
+                        <InputText class="form-control" @bind-Value="model.Website" placeholder="https://example.com" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Feedback (Optional)</label>
+                        <InputTextArea class="form-control" @bind-Value="model.FeedbackText" rows="3" placeholder="Share your thoughts about this restaurant..." />
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary" disabled="@isSubmitting">
+                            @if (isSubmitting)
+                            {
+                                <span class="spinner-border spinner-border-sm me-2"></span>
+                            }
+                            <i class="bi bi-check-circle"></i> Create Restaurant
+                        </button>
+                        <button type="button" class="btn btn-secondary" @onclick="Cancel">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </button>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private CreateRestaurantDto model = new();
+    private bool isSubmitting = false;
+
+    private string GetCuisineDisplayName(Cuisine cuisine)
+    {
+        return cuisine switch
+        {
+            Cuisine.IceCream => "Ice Cream",
+            _ => cuisine.ToString()
+        };
+    }
+
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+        try
+        {
+            await RestaurantService.CreateAsync(model);
+            Navigation.NavigateTo("/restaurants");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/restaurants");
+    }
+}
