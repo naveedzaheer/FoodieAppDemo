@@ -3,3 +3,18 @@
 ################################################################################
 
 /.vs
+/FoodieApp.Api/bin/Debug/net9.0
+/FoodieApp.Api/obj
+/FoodieApp.Application/bin/Debug/net9.0
+/FoodieApp.Application/obj
+/FoodieApp.BlazorUI/bin/Debug/net10.0
+/FoodieApp.BlazorUI/obj
+/FoodieApp.DbReset/bin/Debug/net9.0
+/FoodieApp.DbReset/obj
+/FoodieApp.Domain/bin/Debug/net9.0
+/FoodieApp.Domain/obj
+/FoodieApp.Infrastructure/bin/Debug/net9.0
+/FoodieApp.Infrastructure/obj
+/FoodieApp.Tests/bin/Debug/net9.0
+/FoodieApp.Tests/bin/Release/net9.0
+/FoodieApp.Tests/obj
