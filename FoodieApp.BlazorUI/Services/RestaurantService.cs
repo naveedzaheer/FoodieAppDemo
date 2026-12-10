@@ -16,6 +16,7 @@ public class RestaurantService : IRestaurantService
 
     public async Task<List<RestaurantDto>> GetAllAsync(string tenantId = "default")
     {
+        _logger.LogInformation("Fetching all restaurants for tenant {TenantId}", tenantId);
         try
         {
             var restaurants = await _httpClient.GetFromJsonAsync<List<RestaurantDto>>($"api/restaurants?tenantId={tenantId}");
@@ -23,7 +24,7 @@ public class RestaurantService : IRestaurantService
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error fetching restaurants");
+            _logger.LogError(ex, "Error fetching restaurants for tenant {TenantId}", tenantId);
             return new List<RestaurantDto>();
         }
     }

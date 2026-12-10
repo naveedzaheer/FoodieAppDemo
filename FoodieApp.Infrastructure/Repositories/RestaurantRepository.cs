@@ -25,11 +25,15 @@ public class RestaurantRepository : IRestaurantRepository
         _logger = logger;
     }
 
-    public async Task<IEnumerable<Restaurant>> GetAllAsync(string tenantId = "default")
+    public async Task<IEnumerable<Restaurant>> GetAllAsync(string tenantId = "default", bool includeDeleted = false)
     {
         try
         {
-            var query = new QueryDefinition("SELECT * FROM c WHERE c.tenantId = @tenantId")
+            var queryText = includeDeleted
+                ? "SELECT * FROM c WHERE c.tenantId = @tenantId"
+                : "SELECT * FROM c WHERE c.tenantId = @tenantId AND (NOT IS_DEFINED(c.isDeleted) OR c.isDeleted = false)";
+
+            var query = new QueryDefinition(queryText)
                 .WithParameter("@tenantId", tenantId);
 
             var iterator = _container.GetItemQueryIterator<Restaurant>(query);
@@ -56,6 +60,12 @@ public class RestaurantRepository : IRestaurantRepository
         try
         {
             var response = await _container.ReadItemAsync<Restaurant>(id, new PartitionKey(tenantId));
+            if (response.Resource.IsDeleted)
+            {
+                _logger.LogInformation("Restaurant {Id} is soft-deleted for tenant {TenantId}", id, tenantId);
+                return null;
+            }
+
             _logger.LogInformation("Retrieved restaurant {Id} for tenant {TenantId}", id, tenantId);
             return response.Resource;
         }
@@ -77,6 +87,7 @@ public class RestaurantRepository : IRestaurantRepository
         {
             restaurant.CreatedUtc = DateTime.UtcNow;
             restaurant.UpdatedUtc = DateTime.UtcNow;
+            restaurant.IsDeleted = false;
 
             var response = await _container.CreateItemAsync(restaurant, new PartitionKey(restaurant.TenantId));
             _logger.LogInformation("Created restaurant {Id} for tenant {TenantId}. RU consumed: {RU}",
@@ -118,8 +129,15 @@ public class RestaurantRepository : IRestaurantRepository
     {
         try
         {
-            await _container.DeleteItemAsync<Restaurant>(id, new PartitionKey(tenantId));
-            _logger.LogInformation("Deleted restaurant {Id} for tenant {TenantId}", id, tenantId);
+            var response = await _container.ReadItemAsync<Restaurant>(id, new PartitionKey(tenantId));
+            var restaurant = response.Resource;
+
+            restaurant.IsDeleted = true;
+            restaurant.UpdatedUtc = DateTime.UtcNow;
+
+            await _container.ReplaceItemAsync(restaurant, restaurant.Id, new PartitionKey(restaurant.TenantId));
+
+            _logger.LogInformation("Soft-deleted restaurant {Id} for tenant {TenantId}", id, tenantId);
             return true;
         }
         catch (CosmosException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)

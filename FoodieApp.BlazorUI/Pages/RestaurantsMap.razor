@@ -1,6 +1,5 @@
 @page "/restaurants/map"
 @implements IAsyncDisposable
-@using FoodieApp.Domain.Enums
 @inject IRestaurantService RestaurantService
 @inject IJSRuntime JSRuntime
 
@@ -35,9 +34,9 @@ else
             <label class="form-label" for="cuisineFilter">Filter by cuisine</label>
             <InputSelect id="cuisineFilter" class="form-select" @bind-Value="SelectedCuisine">
                 <option value="">All cuisines</option>
-                @foreach (var cuisine in Enum.GetValues<Cuisine>())
+                @foreach (var cuisine in CuisineOptions)
                 {
-                    <option value="@cuisine">@GetCuisineDisplayName(cuisine)</option>
+                    <option value="@cuisine">@cuisine</option>
                 }
             </InputSelect>
         </div>
@@ -88,6 +87,11 @@ else
     private string selectedZipCode = string.Empty;
     private string selectedRestaurantName = string.Empty;
     private string errorMessage = string.Empty;
+    private IEnumerable<string> CuisineOptions => restaurants
+        .Select(r => r.Cuisine)
+        .Where(c => !string.IsNullOrWhiteSpace(c))
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .OrderBy(c => c);
 
     private string SelectedCuisine
     {
@@ -142,7 +146,7 @@ else
 
             if (!string.IsNullOrWhiteSpace(selectedCuisine))
             {
-                filtered = filtered.Where(r => r.Cuisine.ToString().Equals(selectedCuisine, StringComparison.OrdinalIgnoreCase));
+                filtered = filtered.Where(r => r.Cuisine.Equals(selectedCuisine, StringComparison.OrdinalIgnoreCase));
             }
 
             if (!string.IsNullOrWhiteSpace(selectedZipCode))
@@ -192,9 +196,10 @@ else
             var mapRestaurants = filteredRestaurants.Select(r => new
             {
                 r.Name,
-                Cuisine = r.Cuisine.ToString(),
+                r.Cuisine,
                 FullAddress = GetFullAddress(r),
-                r.Website
+                r.Website,
+                r.PhoneNumber
             });
 
             var result = await JSRuntime.InvokeAsync<MapRenderResult>("foodieMap.initializeMap", "restaurants-map", mapRestaurants);
@@ -249,15 +254,6 @@ else
     private static string GetFullAddress(RestaurantDto restaurant)
     {
         return $"{restaurant.StreetAddress}, {restaurant.City}, {restaurant.State} {restaurant.ZipCode}";
-    }
-
-    private static string GetCuisineDisplayName(Cuisine cuisine)
-    {
-        return cuisine switch
-        {
-            Cuisine.IceCream => "Ice Cream",
-            _ => cuisine.ToString()
-        };
     }
 
     private void ClearFilters()

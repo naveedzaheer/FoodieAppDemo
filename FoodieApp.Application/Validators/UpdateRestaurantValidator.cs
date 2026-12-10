@@ -15,7 +15,8 @@ public class UpdateRestaurantValidator : AbstractValidator<UpdateRestaurantDto>
             .MaximumLength(200).WithMessage("Restaurant name cannot exceed 200 characters");
 
         RuleFor(x => x.Cuisine)
-            .IsInEnum().WithMessage("Valid cuisine type is required");
+            .NotEmpty().WithMessage("Cuisine type is required")
+            .MaximumLength(100).WithMessage("Cuisine type cannot exceed 100 characters");
 
         RuleFor(x => x.StreetAddress)
             .NotEmpty().WithMessage("Street address is required")
@@ -36,6 +37,11 @@ public class UpdateRestaurantValidator : AbstractValidator<UpdateRestaurantDto>
         RuleFor(x => x.Website)
             .Must(BeAValidUrl).When(x => !string.IsNullOrEmpty(x.Website))
             .WithMessage("Website must be a valid URL");
+
+        RuleFor(x => x.PhoneNumber)
+            .MaximumLength(30).WithMessage("Phone number cannot exceed 30 characters")
+            .Matches(@"^[0-9\-\+\(\)\s\.]*$").When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber))
+            .WithMessage("Phone number contains invalid characters");
     }
 
     private bool BeAValidUrl(string? url)

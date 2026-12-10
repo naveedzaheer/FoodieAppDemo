@@ -1,9 +1,13 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="nuget.config" />
+  </Folder>
   <Project Path="FoodieApp.Api/FoodieApp.Api.csproj" />
   <Project Path="FoodieApp.Application/FoodieApp.Application.csproj" />
   <Project Path="FoodieApp.BlazorUI/FoodieApp.BlazorUI.csproj" />
   <Project Path="FoodieApp.DbReset/FoodieApp.DbReset.csproj" />
   <Project Path="FoodieApp.Domain/FoodieApp.Domain.csproj" />
+  <Project Path="FoodieApp.ExcelSync/FoodieApp.ExcelSync.csproj" />
   <Project Path="FoodieApp.Infrastructure/FoodieApp.Infrastructure.csproj" />
   <Project Path="FoodieApp.Tests/FoodieApp.Tests.csproj" />
 </Solution>

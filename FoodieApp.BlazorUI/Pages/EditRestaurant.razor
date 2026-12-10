@@ -1,5 +1,4 @@
 @page "/restaurants/edit/{id}"
-@using FoodieApp.Domain.Enums
 @inject IRestaurantService RestaurantService
 @inject NavigationManager Navigation
 
@@ -35,12 +34,7 @@ else
 
                         <div class="mb-3">
                             <label class="form-label">Cuisine Type *</label>
-                            <InputSelect class="form-select" @bind-Value="model.Cuisine">
-                                @foreach (var cuisine in Enum.GetValues<Cuisine>())
-                                {
-                                    <option value="@cuisine">@GetCuisineDisplayName(cuisine)</option>
-                                }
-                            </InputSelect>
+                            <InputText class="form-control" @bind-Value="model.Cuisine" />
                         </div>
 
                         <div class="mb-3">
@@ -66,6 +60,11 @@ else
                         <div class="mb-3">
                             <label class="form-label">Website (Optional)</label>
                             <InputText class="form-control" @bind-Value="model.Website" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number (Optional)</label>
+                            <InputText class="form-control" @bind-Value="model.PhoneNumber" />
                         </div>
 
                         <div class="mb-3">
@@ -100,15 +99,6 @@ else
     private bool isLoading = true;
     private bool isSubmitting = false;
 
-    private string GetCuisineDisplayName(Cuisine cuisine)
-    {
-        return cuisine switch
-        {
-            Cuisine.IceCream => "Ice Cream",
-            _ => cuisine.ToString()
-        };
-    }
-
     protected override async Task OnInitializedAsync()
     {
         var restaurant = await RestaurantService.GetByIdAsync(Id);
@@ -123,6 +113,7 @@ else
                 State = restaurant.State,
                 ZipCode = restaurant.ZipCode,
                 Website = restaurant.Website,
+                PhoneNumber = restaurant.PhoneNumber,
                 FeedbackText = restaurant.FeedbackText
             };
         }

@@ -10,7 +10,7 @@ public interface IRestaurantRepository
     /// <summary>
     /// Retrieves all restaurants.
     /// </summary>
-    Task<IEnumerable<Restaurant>> GetAllAsync(string tenantId = "default");
+    Task<IEnumerable<Restaurant>> GetAllAsync(string tenantId = "default", bool includeDeleted = false);
 
     /// <summary>
     /// Retrieves a restaurant by its ID.

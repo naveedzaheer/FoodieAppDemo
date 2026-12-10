@@ -1,7 +1,6 @@
 using FluentAssertions;
 using FoodieApp.Application.DTOs;
 using FoodieApp.Application.Validators;
-using FoodieApp.Domain.Enums;
 using Xunit;
 
 namespace FoodieApp.Tests.Unit.Validators;
@@ -22,7 +21,7 @@ public class CreateRestaurantValidatorTests
         var dto = new CreateRestaurantDto
         {
             Name = "The Test Restaurant",
-            Cuisine = Cuisine.Indian,
+            Cuisine = "Indian",
             StreetAddress = "123 Main St",
             City = "City",
             State = "State",
@@ -44,7 +43,7 @@ public class CreateRestaurantValidatorTests
         var dto = new CreateRestaurantDto
         {
             Name = "",
-            Cuisine = Cuisine.Indian,
+            Cuisine = "Indian",
             StreetAddress = "123 Main St",
             City = "City",
             State = "State",
@@ -66,7 +65,7 @@ public class CreateRestaurantValidatorTests
         var dto = new CreateRestaurantDto
         {
             Name = "Test",
-            Cuisine = Cuisine.Indian,
+            Cuisine = "Indian",
             StreetAddress = "123 Main St",
             City = "City",
             State = "State",
@@ -89,7 +88,7 @@ public class CreateRestaurantValidatorTests
         var dto = new CreateRestaurantDto
         {
             Name = "Test",
-            Cuisine = Cuisine.Indian,
+            Cuisine = "Indian",
             StreetAddress = "123 Main St",
             City = "City",
             State = "State",

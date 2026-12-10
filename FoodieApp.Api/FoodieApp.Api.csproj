@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -18,5 +18,21 @@
     <ProjectReference Include="..\FoodieApp.Application\FoodieApp.Application.csproj" />
     <ProjectReference Include="..\FoodieApp.Infrastructure\FoodieApp.Infrastructure.csproj" />
   </ItemGroup>
+
+  <Target Name="PublishBlazorUi" AfterTargets="ComputeFilesToPublish">
+    <PropertyGroup>
+      <BlazorUiPublishDir>$(BaseIntermediateOutputPath)blazorui-publish\</BlazorUiPublishDir>
+    </PropertyGroup>
+
+    <Exec Command="dotnet publish ..\FoodieApp.BlazorUI\FoodieApp.BlazorUI.csproj -c $(Configuration) -o &quot;$(BlazorUiPublishDir)&quot;" />
+
+    <ItemGroup>
+      <BlazorUiDistFiles Include="$(BlazorUiPublishDir)wwwroot\**\*" />
+      <ResolvedFileToPublish Include="@(BlazorUiDistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
+        <RelativePath>wwwroot\%(RecursiveDir)%(FileName)%(Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
 
 </Project>

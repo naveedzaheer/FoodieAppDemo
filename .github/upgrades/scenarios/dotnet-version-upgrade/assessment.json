@@ -1,0 +1,1380 @@
+{
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net10.0",
+    "targetDisplayName": ".NETCoreApp,Version=v10.0"
+  },
+  "analysisStartTime": "2026-12-09T21:56:51.2217513Z",
+  "analysisEndTime": "2026-12-09T21:56:52.3903836Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 8,
+      "issues": 5,
+      "incidents": 39,
+      "effort": 39
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 10,
+        "Optional": 0,
+        "Potential": 29,
+        "Information": 0
+      },
+      "category": {
+        "Project": 7,
+        "Api": 21,
+        "NuGet": 11
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "FoodieApp.Api\\FoodieApp.Api.csproj",
+      "startingProject": true,
+      "issues": 3,
+      "storyPoints": 3,
+      "properties": {
+        "appName": "FoodieApp.Api",
+        "projectKind": "AspNetCore",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 5,
+        "numberOfCodeFiles": 3,
+        "linesTotal": 407,
+        "linesOfCode": 380,
+        "totalApiScanned": 483,
+        "minLinesOfCodeToChange": 1,
+        "maxLinesOfCodeToChange": 1
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "d93719d7-465f-4bd8-aeaf-7b8f7d8ff3e6",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.Api\\FoodieApp.Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.OpenApi, 9.0.18\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 10.0.16",
+              "protected": "Microsoft.AspNetCore.OpenApi, 9.0.18\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Api\\FoodieApp.Api.csproj",
+            "snippet": "Microsoft.AspNetCore.OpenApi, 9.0.18\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 10.0.16",
+            "protectedSnippet": "Microsoft.AspNetCore.OpenApi, 9.0.18\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 10.0.16",
+            "label": "Microsoft.AspNetCore.OpenApi 9.0.18",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.OpenApi",
+              "PackageVersion": "9.0.18",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "3c766d88-6c68-46d6-af58-94fbc95de7d0",
+          "ruleId": "Project.0002",
+          "projectPath": "FoodieApp.Api\\FoodieApp.Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Api\\FoodieApp.Api.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "416b8a0b-6f96-42f8-b700-81012219e121",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: Message no longer duplicated in Console log output ",
+          "projectPath": "FoodieApp.Api\\FoodieApp.Api.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Logging.AddConsole();",
+              "protected": "M:Microsoft.Extensions.Logging.ConsoleLoggerExtensions.AddConsole(Microsoft.Extensions.Logging.ILoggingBuilder)"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Api\\Program.cs",
+            "snippet": "builder.Logging.AddConsole();",
+            "protectedSnippet": "M:Microsoft.Extensions.Logging.ConsoleLoggerExtensions.AddConsole(Microsoft.Extensions.Logging.ILoggingBuilder)",
+            "label": "M:Microsoft.Extensions.Logging.ConsoleLoggerExtensions.AddConsole(Microsoft.Extensions.Logging.ILoggingBuilder)",
+            "properties": {
+              "CharCount": "2731"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/console-json-logging-duplicate-messages.md",
+                "isCustom": false
+              }
+            ],
+            "line": 51,
+            "column": 0
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "FoodieApp.Application\\FoodieApp.Application.csproj",
+      "startingProject": true,
+      "issues": 2,
+      "storyPoints": 9,
+      "properties": {
+        "appName": "FoodieApp.Application",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 6,
+        "numberOfCodeFiles": 6,
+        "linesTotal": 185,
+        "linesOfCode": 185,
+        "totalApiScanned": 711,
+        "minLinesOfCodeToChange": 8,
+        "maxLinesOfCodeToChange": 8
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "4771069d-5f9a-4789-99f1-0fb112ab37ec",
+          "ruleId": "Project.0002",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\FoodieApp.Application.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "2f05af47-f584-41d1-b769-0cf4c8a29e0b",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\Validators\\CreateRestaurantValidator.cs",
+            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "1905"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 46,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "4d5b977f-7118-449a-ba85-5b0d72924c95",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\Validators\\CreateRestaurantValidator.cs",
+            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "1905"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 46,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "a50c6644-bc2d-4565-8011-1a7f8c350e63",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\Validators\\CreateRestaurantValidator.cs",
+            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "1905"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 46,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "80cc29fa-0926-4e77-a952-3a3fedc467e5",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\Validators\\CreateRestaurantValidator.cs",
+            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
+            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
+            "properties": {
+              "CharCount": "1905"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 46,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "8772818f-8984-4c60-805e-fa2314f23337",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\Validators\\UpdateRestaurantValidator.cs",
+            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "1905"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 46,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "fe06a447-601e-4b00-aaec-f57bbade9540",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\Validators\\UpdateRestaurantValidator.cs",
+            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "1905"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 46,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "b404a1d5-ad0c-4a78-9d66-7a9c45af0715",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\Validators\\UpdateRestaurantValidator.cs",
+            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "1905"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 46,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "c7337922-3d8a-4c8a-afce-74d49d260d68",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "FoodieApp.Application\\FoodieApp.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Application\\Validators\\UpdateRestaurantValidator.cs",
+            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)\r\n            \u0026\u0026 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);",
+            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
+            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
+            "properties": {
+              "CharCount": "1905"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 46,
+            "column": 8
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "FoodieApp.BlazorUI\\FoodieApp.BlazorUI.csproj",
+      "startingProject": true,
+      "issues": 0,
+      "storyPoints": 0,
+      "properties": {
+        "appName": "FoodieApp.BlazorUI",
+        "projectKind": "AspNetCore",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 24,
+        "numberOfCodeFiles": 4,
+        "linesTotal": 1544,
+        "linesOfCode": 139,
+        "totalApiScanned": 0,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [],
+      "features": []
+    },
+    {
+      "path": "FoodieApp.DbReset\\FoodieApp.DbReset.csproj",
+      "startingProject": true,
+      "issues": 1,
+      "storyPoints": 1,
+      "properties": {
+        "appName": "FoodieApp.DbReset",
+        "projectKind": "DotNetCoreApp",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 1,
+        "numberOfCodeFiles": 1,
+        "linesTotal": 100,
+        "linesOfCode": 100,
+        "totalApiScanned": 179,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "2d59dde7-0221-44dc-ad21-2e0895b88521",
+          "ruleId": "Project.0002",
+          "projectPath": "FoodieApp.DbReset\\FoodieApp.DbReset.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "FoodieApp.DbReset\\FoodieApp.DbReset.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "FoodieApp.Domain\\FoodieApp.Domain.csproj",
+      "startingProject": true,
+      "issues": 1,
+      "storyPoints": 1,
+      "properties": {
+        "appName": "FoodieApp.Domain",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 1,
+        "numberOfCodeFiles": 1,
+        "linesTotal": 72,
+        "linesOfCode": 72,
+        "totalApiScanned": 52,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "8e4e3dea-cada-4320-bf66-9889309a11f2",
+          "ruleId": "Project.0002",
+          "projectPath": "FoodieApp.Domain\\FoodieApp.Domain.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Domain\\FoodieApp.Domain.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+      "startingProject": true,
+      "issues": 3,
+      "storyPoints": 9,
+      "properties": {
+        "appName": "FoodieApp.ExcelSync",
+        "projectKind": "DotNetCoreApp",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 1,
+        "numberOfCodeFiles": 1,
+        "linesTotal": 348,
+        "linesOfCode": 348,
+        "totalApiScanned": 480,
+        "minLinesOfCodeToChange": 1,
+        "maxLinesOfCodeToChange": 1
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "cfbb50d8-0a9e-4a33-89a6-c7cc8e6c7563",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Configuration, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration, and replace with new package Microsoft.Extensions.Configuration 10.0.16",
+              "protected": "Microsoft.Extensions.Configuration, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration, and replace with new package Microsoft.Extensions.Configuration 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+            "snippet": "Microsoft.Extensions.Configuration, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration, and replace with new package Microsoft.Extensions.Configuration 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.Configuration, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration, and replace with new package Microsoft.Extensions.Configuration 10.0.16",
+            "label": "Microsoft.Extensions.Configuration 10.0.10",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Configuration",
+              "PackageVersion": "10.0.10",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "0bd96bb0-1ee7-422b-bb93-03258e2f2f34",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Configuration.Binder, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Binder, and replace with new package Microsoft.Extensions.Configuration.Binder 10.0.16",
+              "protected": "Microsoft.Extensions.Configuration.Binder, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Binder, and replace with new package Microsoft.Extensions.Configuration.Binder 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+            "snippet": "Microsoft.Extensions.Configuration.Binder, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Binder, and replace with new package Microsoft.Extensions.Configuration.Binder 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.Configuration.Binder, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Binder, and replace with new package Microsoft.Extensions.Configuration.Binder 10.0.16",
+            "label": "Microsoft.Extensions.Configuration.Binder 10.0.10",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Configuration.Binder",
+              "PackageVersion": "10.0.10",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "ba16f919-5b96-45bd-a8a0-d746cc997c6e",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Configuration.EnvironmentVariables, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.EnvironmentVariables, and replace with new package Microsoft.Extensions.Configuration.EnvironmentVariables 10.0.16",
+              "protected": "Microsoft.Extensions.Configuration.EnvironmentVariables, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.EnvironmentVariables, and replace with new package Microsoft.Extensions.Configuration.EnvironmentVariables 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+            "snippet": "Microsoft.Extensions.Configuration.EnvironmentVariables, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.EnvironmentVariables, and replace with new package Microsoft.Extensions.Configuration.EnvironmentVariables 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.Configuration.EnvironmentVariables, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.EnvironmentVariables, and replace with new package Microsoft.Extensions.Configuration.EnvironmentVariables 10.0.16",
+            "label": "Microsoft.Extensions.Configuration.EnvironmentVariables 10.0.10",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Configuration.EnvironmentVariables",
+              "PackageVersion": "10.0.10",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8a6dc2f6-1419-4bb7-babc-bf5d6221e805",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Configuration.Json, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Json, and replace with new package Microsoft.Extensions.Configuration.Json 10.0.16",
+              "protected": "Microsoft.Extensions.Configuration.Json, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Json, and replace with new package Microsoft.Extensions.Configuration.Json 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+            "snippet": "Microsoft.Extensions.Configuration.Json, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Json, and replace with new package Microsoft.Extensions.Configuration.Json 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.Configuration.Json, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Configuration.Json, and replace with new package Microsoft.Extensions.Configuration.Json 10.0.16",
+            "label": "Microsoft.Extensions.Configuration.Json 10.0.10",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Configuration.Json",
+              "PackageVersion": "10.0.10",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "b6751d10-a6f4-424d-bdb9-0bf6a255a011",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.DependencyInjection, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.DependencyInjection, and replace with new package Microsoft.Extensions.DependencyInjection 10.0.16",
+              "protected": "Microsoft.Extensions.DependencyInjection, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.DependencyInjection, and replace with new package Microsoft.Extensions.DependencyInjection 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+            "snippet": "Microsoft.Extensions.DependencyInjection, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.DependencyInjection, and replace with new package Microsoft.Extensions.DependencyInjection 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.DependencyInjection, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.DependencyInjection, and replace with new package Microsoft.Extensions.DependencyInjection 10.0.16",
+            "label": "Microsoft.Extensions.DependencyInjection 10.0.10",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.DependencyInjection",
+              "PackageVersion": "10.0.10",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "593a6d3d-d851-4437-aa8e-533d914e3afd",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Logging, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging, and replace with new package Microsoft.Extensions.Logging 10.0.16",
+              "protected": "Microsoft.Extensions.Logging, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging, and replace with new package Microsoft.Extensions.Logging 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+            "snippet": "Microsoft.Extensions.Logging, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging, and replace with new package Microsoft.Extensions.Logging 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.Logging, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging, and replace with new package Microsoft.Extensions.Logging 10.0.16",
+            "label": "Microsoft.Extensions.Logging 10.0.10",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Logging",
+              "PackageVersion": "10.0.10",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "c3061217-fec4-42d4-aae3-946c24f79632",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Logging.Console, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging.Console, and replace with new package Microsoft.Extensions.Logging.Console 10.0.16",
+              "protected": "Microsoft.Extensions.Logging.Console, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging.Console, and replace with new package Microsoft.Extensions.Logging.Console 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+            "snippet": "Microsoft.Extensions.Logging.Console, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging.Console, and replace with new package Microsoft.Extensions.Logging.Console 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.Logging.Console, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging.Console, and replace with new package Microsoft.Extensions.Logging.Console 10.0.16",
+            "label": "Microsoft.Extensions.Logging.Console 10.0.10",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Logging.Console",
+              "PackageVersion": "10.0.10",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "386e851b-2200-4b19-bc38-a184fa327ff2",
+          "ruleId": "Project.0002",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "73b48453-5f16-4418-aa34-30cfca093516",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: Message no longer duplicated in Console log output ",
+          "projectPath": "FoodieApp.ExcelSync\\FoodieApp.ExcelSync.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "logging.AddConsole();",
+              "protected": "M:Microsoft.Extensions.Logging.ConsoleLoggerExtensions.AddConsole(Microsoft.Extensions.Logging.ILoggingBuilder)"
+            },
+            "kind": "File",
+            "path": "FoodieApp.ExcelSync\\Program.cs",
+            "snippet": "logging.AddConsole();",
+            "protectedSnippet": "M:Microsoft.Extensions.Logging.ConsoleLoggerExtensions.AddConsole(Microsoft.Extensions.Logging.ILoggingBuilder)",
+            "label": "M:Microsoft.Extensions.Logging.ConsoleLoggerExtensions.AddConsole(Microsoft.Extensions.Logging.ILoggingBuilder)",
+            "properties": {
+              "CharCount": "11445"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/console-json-logging-duplicate-messages.md",
+                "isCustom": false
+              }
+            ],
+            "line": 20,
+            "column": 4
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+      "startingProject": true,
+      "issues": 4,
+      "storyPoints": 7,
+      "properties": {
+        "appName": "FoodieApp.Infrastructure",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 4,
+        "numberOfCodeFiles": 4,
+        "linesTotal": 460,
+        "linesOfCode": 460,
+        "totalApiScanned": 524,
+        "minLinesOfCodeToChange": 4,
+        "maxLinesOfCodeToChange": 4
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "73b87dbd-675c-40cd-ba02-246cfd9e30e1",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Logging, 9.0.1\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging, and replace with new package Microsoft.Extensions.Logging 10.0.16",
+              "protected": "Microsoft.Extensions.Logging, 9.0.1\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging, and replace with new package Microsoft.Extensions.Logging 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+            "snippet": "Microsoft.Extensions.Logging, 9.0.1\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging, and replace with new package Microsoft.Extensions.Logging 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.Logging, 9.0.1\n\nRecommendation:\n\nRemove Microsoft.Extensions.Logging, and replace with new package Microsoft.Extensions.Logging 10.0.16",
+            "label": "Microsoft.Extensions.Logging 9.0.1",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Logging",
+              "PackageVersion": "9.0.1",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8580752e-6468-42dc-93cb-213d13fdac9b",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Options.ConfigurationExtensions, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options.ConfigurationExtensions, and replace with new package Microsoft.Extensions.Options.ConfigurationExtensions 10.0.16",
+              "protected": "Microsoft.Extensions.Options.ConfigurationExtensions, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options.ConfigurationExtensions, and replace with new package Microsoft.Extensions.Options.ConfigurationExtensions 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+            "snippet": "Microsoft.Extensions.Options.ConfigurationExtensions, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options.ConfigurationExtensions, and replace with new package Microsoft.Extensions.Options.ConfigurationExtensions 10.0.16",
+            "protectedSnippet": "Microsoft.Extensions.Options.ConfigurationExtensions, 10.0.10\n\nRecommendation:\n\nRemove Microsoft.Extensions.Options.ConfigurationExtensions, and replace with new package Microsoft.Extensions.Options.ConfigurationExtensions 10.0.16",
+            "label": "Microsoft.Extensions.Options.ConfigurationExtensions 10.0.10",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Options.ConfigurationExtensions",
+              "PackageVersion": "10.0.10",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "eddbfcf9-e405-42ae-aaab-6f335212a563",
+          "ruleId": "Project.0002",
+          "projectPath": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "20c0d3c0-386a-46cc-8e55-7e25c8762ecd",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var settings = configuration.GetSection(\u0022CosmosDb\u0022).Get\u003CCosmosDbSettings\u003E();",
+              "protected": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Infrastructure\\ServiceCollectionExtensions.cs",
+            "snippet": "var settings = configuration.GetSection(\u0022CosmosDb\u0022).Get\u003CCosmosDbSettings\u003E();",
+            "protectedSnippet": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "3102"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 60,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "5d7ee468-e1ac-4ee0-997b-3b662fd588fe",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: New TimeSpan.From*() overloads that take integers ",
+          "projectPath": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var clientOptions = new CosmosClientOptions\r\n            {\r\n                SerializerOptions = new CosmosSerializationOptions\r\n                {\r\n                    PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase\r\n                },\r\n                ConnectionMode = ConnectionMode.Direct,\r\n                RequestTimeout = TimeSpan.FromSeconds(30)\r\n            };",
+              "protected": "M:System.TimeSpan.FromSeconds(System.Int64)"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Infrastructure\\ServiceCollectionExtensions.cs",
+            "snippet": "var clientOptions = new CosmosClientOptions\r\n            {\r\n                SerializerOptions = new CosmosSerializationOptions\r\n                {\r\n                    PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase\r\n                },\r\n                ConnectionMode = ConnectionMode.Direct,\r\n                RequestTimeout = TimeSpan.FromSeconds(30)\r\n            };",
+            "protectedSnippet": "M:System.TimeSpan.FromSeconds(System.Int64)",
+            "label": "M:System.TimeSpan.FromSeconds(System.Int64)",
+            "properties": {
+              "CharCount": "3102"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/timespan-from-overloads.md",
+                "isCustom": false
+              }
+            ],
+            "line": 31,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "6fc6747b-e9ce-4dd2-8097-098607ea50d1",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var settings = configuration.GetSection(\u0022CosmosDb\u0022).Get\u003CCosmosDbSettings\u003E();",
+              "protected": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Infrastructure\\ServiceCollectionExtensions.cs",
+            "snippet": "var settings = configuration.GetSection(\u0022CosmosDb\u0022).Get\u003CCosmosDbSettings\u003E();",
+            "protectedSnippet": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.Get\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "3102"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 26,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "5005bd02-c2e8-4c75-bda4-e791e7dcd6a7",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "FoodieApp.Infrastructure\\FoodieApp.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "services.Configure\u003CCosmosDbSettings\u003E(configuration.GetSection(\u0022CosmosDb\u0022));",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Infrastructure\\ServiceCollectionExtensions.cs",
+            "snippet": "services.Configure\u003CCosmosDbSettings\u003E(configuration.GetSection(\u0022CosmosDb\u0022));",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "3102"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 21,
+            "column": 8
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+      "startingProject": true,
+      "issues": 3,
+      "storyPoints": 9,
+      "properties": {
+        "appName": "FoodieApp.Tests",
+        "projectKind": "DotNetCoreApp",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": true,
+        "numberOfFiles": 4,
+        "numberOfCodeFiles": 2,
+        "linesTotal": 2033,
+        "linesOfCode": 250,
+        "totalApiScanned": 335,
+        "minLinesOfCodeToChange": 7,
+        "maxLinesOfCodeToChange": 7
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "3c8bf77f-e6d2-43b4-9a40-11ab6d4902b0",
+          "ruleId": "NuGet.0002",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Mvc.Testing, 9.0.1\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Mvc.Testing, and replace with new package Microsoft.AspNetCore.Mvc.Testing 10.0.16",
+              "protected": "Microsoft.AspNetCore.Mvc.Testing, 9.0.1\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Mvc.Testing, and replace with new package Microsoft.AspNetCore.Mvc.Testing 10.0.16"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+            "snippet": "Microsoft.AspNetCore.Mvc.Testing, 9.0.1\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Mvc.Testing, and replace with new package Microsoft.AspNetCore.Mvc.Testing 10.0.16",
+            "protectedSnippet": "Microsoft.AspNetCore.Mvc.Testing, 9.0.1\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Mvc.Testing, and replace with new package Microsoft.AspNetCore.Mvc.Testing 10.0.16",
+            "label": "Microsoft.AspNetCore.Mvc.Testing 9.0.1",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Mvc.Testing",
+              "PackageVersion": "9.0.1",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "30336332-f94f-4b86-8423-86763bd5caf2",
+          "ruleId": "Project.0002",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "3b2b2417-7287-4f93-8006-4d319cab9f8d",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var created = await createResponse.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+              "protected": "T:System.Net.Http.HttpContent"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\Integration\\Controllers\\RestaurantsControllerTests.cs",
+            "snippet": "var created = await createResponse.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+            "protectedSnippet": "T:System.Net.Http.HttpContent",
+            "label": "T:System.Net.Http.HttpContent",
+            "properties": {
+              "CharCount": "4978"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 136,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "35fb5ac8-93cf-4c4b-b6a6-5615cf91e1aa",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var updated = await response.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+              "protected": "T:System.Net.Http.HttpContent"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\Integration\\Controllers\\RestaurantsControllerTests.cs",
+            "snippet": "var updated = await response.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+            "protectedSnippet": "T:System.Net.Http.HttpContent",
+            "label": "T:System.Net.Http.HttpContent",
+            "properties": {
+              "CharCount": "4978"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 117,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "0ae20fcb-38cd-4c3f-8a3b-5f4df9edf972",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var created = await createResponse.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+              "protected": "T:System.Net.Http.HttpContent"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\Integration\\Controllers\\RestaurantsControllerTests.cs",
+            "snippet": "var created = await createResponse.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+            "protectedSnippet": "T:System.Net.Http.HttpContent",
+            "label": "T:System.Net.Http.HttpContent",
+            "properties": {
+              "CharCount": "4978"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 100,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "50d4ddf5-2820-405a-842b-0d4e3dfeb508",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var restaurants = await response.Content.ReadFromJsonAsync\u003CIEnumerable\u003CRestaurantDto\u003E\u003E();",
+              "protected": "T:System.Net.Http.HttpContent"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\Integration\\Controllers\\RestaurantsControllerTests.cs",
+            "snippet": "var restaurants = await response.Content.ReadFromJsonAsync\u003CIEnumerable\u003CRestaurantDto\u003E\u003E();",
+            "protectedSnippet": "T:System.Net.Http.HttpContent",
+            "label": "T:System.Net.Http.HttpContent",
+            "properties": {
+              "CharCount": "4978"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 82,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "6cbbcae4-96f7-4f61-b4be-70d248bff056",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var restaurant = await response.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+              "protected": "T:System.Net.Http.HttpContent"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\Integration\\Controllers\\RestaurantsControllerTests.cs",
+            "snippet": "var restaurant = await response.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+            "protectedSnippet": "T:System.Net.Http.HttpContent",
+            "label": "T:System.Net.Http.HttpContent",
+            "properties": {
+              "CharCount": "4978"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 69,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "48315a70-b798-44c4-9bbf-5a8ce2e4365d",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var created = await createResponse.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+              "protected": "T:System.Net.Http.HttpContent"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\Integration\\Controllers\\RestaurantsControllerTests.cs",
+            "snippet": "var created = await createResponse.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+            "protectedSnippet": "T:System.Net.Http.HttpContent",
+            "label": "T:System.Net.Http.HttpContent",
+            "properties": {
+              "CharCount": "4978"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 62,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "837c3837-7a1d-4bba-b332-ebcd066656c2",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "FoodieApp.Tests\\FoodieApp.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var restaurant = await response.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+              "protected": "T:System.Net.Http.HttpContent"
+            },
+            "kind": "File",
+            "path": "FoodieApp.Tests\\Integration\\Controllers\\RestaurantsControllerTests.cs",
+            "snippet": "var restaurant = await response.Content.ReadFromJsonAsync\u003CRestaurantDto\u003E();",
+            "protectedSnippet": "T:System.Net.Http.HttpContent",
+            "label": "T:System.Net.Http.HttpContent",
+            "properties": {
+              "CharCount": "4978"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 42,
+            "column": 8
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
+      "label": "Project\u0027s target framework(s) needs to be changed",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Overview of porting from .NET Framework to .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": ".NET project SDKs",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0003": {
+      "id": "Api.0003",
+      "isFeature": false,
+      "description": "API has a behavioral change in selected .NET version: code and binaries may behave differently at runtime without needing recompilation, but the new behavior might be undesirable and require updates.",
+      "label": "Behavioral change in selected .NET version",
+      "severity": "Potential",
+      "effort": 1
+    },
+    "NuGet.0002": {
+      "id": "NuGet.0002",
+      "isFeature": false,
+      "description": "NuGet package upgrade is recommended for selected target framework.\n\nStandard .NET packages are recommended to have versions matching version of .NET that project targets.\n\nSome other packages also are known to work better for selected target frameworks.",
+      "label": "NuGet package upgrade is recommended",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0001": {
+      "id": "Api.0001",
+      "isFeature": false,
+      "description": "API is binary incompatible for selected .NET version: affects existing binaries, often requiring recompilation, because the API has changed in a way that prevents older binaries from loading or executing.",
+      "label": "Binary incompatible for selected .NET version",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0002": {
+      "id": "Api.0002",
+      "isFeature": false,
+      "description": "API is source incompatible for selected .NET version: requires code changes to compile successfully when targeting a new version, such as removing obsolete APIs or changing method signatures.",
+      "label": "Source incompatible for selected .NET version",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    }
+  }
+}

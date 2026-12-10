@@ -1,6 +1,5 @@
 @page "/"
 @page "/restaurants"
-@using FoodieApp.Domain.Enums
 @inject IRestaurantService RestaurantService
 @inject NavigationManager Navigation
 
@@ -8,31 +7,24 @@
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="mb-0"><i class="bi bi-building"></i> Restaurants</h1>
-    <a class="btn btn-outline-primary" href="/restaurants/map">
-        <i class="bi bi-geo-alt"></i> View Map
-    </a>
 </div>
 
 <div class="row mb-4">
-    <div class="col-md-3 mb-3 mb-md-0">
+    <div class="col-md-4 mb-3 mb-md-0">
         <label class="form-label" for="cuisineFilter">Filter by cuisine</label>
         <InputSelect id="cuisineFilter" class="form-select" @bind-Value="selectedCuisine">
             <option value="">All cuisines</option>
-            @foreach (var cuisine in Enum.GetValues<Cuisine>())
+            @foreach (var cuisine in CuisineOptions)
             {
-                <option value="@cuisine">@GetCuisineDisplayName(cuisine)</option>
+                <option value="@cuisine">@cuisine</option>
             }
         </InputSelect>
     </div>
-    <div class="col-md-3 mb-3 mb-md-0">
-        <label class="form-label" for="zipCodeFilter">Filter by zip code</label>
-        <InputText id="zipCodeFilter" class="form-control" @bind-Value="selectedZipCode" placeholder="e.g., 98109" />
-    </div>
-    <div class="col-md-3 mb-3 mb-md-0">
+    <div class="col-md-4 mb-3 mb-md-0">
         <label class="form-label" for="nameFilter">Filter by restaurant name</label>
         <InputText id="nameFilter" class="form-control" @bind-Value="restaurantNameFilter" placeholder="e.g., Smokey's" />
     </div>
-    <div class="col-md-3">
+    <div class="col-md-4">
         <label class="form-label" for="feedbackSearch">Search feedback</label>
         <InputText id="feedbackSearch" class="form-control" @bind-Value="feedbackSearch" placeholder="e.g., amazng brisket" />
     </div>
@@ -73,10 +65,10 @@ else
     }
     else
     {
-    <div class="row">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
         @foreach (var restaurant in FilteredRestaurants)
         {
-            <div class="col-12 mb-4">
+            <div class="col">
                 <div class="card restaurant-card h-100">
                     <div class="card-header">
                         <h5 class="mb-0">@restaurant.Name</h5>
@@ -86,13 +78,21 @@ else
                             <span class="mb-md-2">@restaurant.Cuisine</span>
                         </p>
                         <p class="mb-2">
-                            <i class="bi bi-geo-alt-fill text-danger"></i> @GetFullAddress(restaurant)
+                            <i class="bi bi-geo-alt-fill text-danger"></i>
+                            <a href="@GetGoogleMapsUrl(restaurant)" target="_blank" rel="noopener noreferrer">@GetFullAddress(restaurant)</a>
                         </p>
                         @if (!string.IsNullOrEmpty(restaurant.Website))
                         {
                             <p class="mb-2">
                                 <i class="bi bi-globe"></i>
                                 <a href="@restaurant.Website" target="_blank">Visit Website</a>
+                            </p>
+                        }
+                        @if (!string.IsNullOrEmpty(restaurant.PhoneNumber))
+                        {
+                            <p class="mb-2">
+                                <i class="bi bi-telephone"></i>
+                                @restaurant.PhoneNumber
                             </p>
                         }
                         <p class="text-muted small mb-0">
@@ -117,9 +117,13 @@ else
     private List<RestaurantDto> restaurants = new();
     private bool isLoading = true;
     private string selectedCuisine = string.Empty;
-    private string selectedZipCode = string.Empty;
     private string restaurantNameFilter = string.Empty;
     private string feedbackSearch = string.Empty;
+    private IEnumerable<string> CuisineOptions => restaurants
+        .Select(r => r.Cuisine)
+        .Where(c => !string.IsNullOrWhiteSpace(c))
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .OrderBy(c => c);
 
     private IEnumerable<RestaurantDto> FilteredRestaurants
     {
@@ -129,12 +133,7 @@ else
 
             if (!string.IsNullOrWhiteSpace(selectedCuisine))
             {
-                filtered = filtered.Where(r => r.Cuisine.ToString().Equals(selectedCuisine, StringComparison.OrdinalIgnoreCase));
-            }
-
-            if (!string.IsNullOrWhiteSpace(selectedZipCode))
-            {
-                filtered = filtered.Where(r => r.ZipCode.Contains(selectedZipCode.Trim(), StringComparison.OrdinalIgnoreCase));
+                filtered = filtered.Where(r => r.Cuisine.Equals(selectedCuisine, StringComparison.OrdinalIgnoreCase));
             }
 
             if (!string.IsNullOrWhiteSpace(restaurantNameFilter))
@@ -168,18 +167,14 @@ else
         Navigation.NavigateTo($"/restaurants/{id}");
     }
 
-    private static string GetCuisineDisplayName(Cuisine cuisine)
-    {
-        return cuisine switch
-        {
-            Cuisine.IceCream => "Ice Cream",
-            _ => cuisine.ToString()
-        };
-    }
-
     private static string GetFullAddress(RestaurantDto restaurant)
     {
         return $"{restaurant.StreetAddress}, {restaurant.City}, {restaurant.State} {restaurant.ZipCode}";
+    }
+
+    private static string GetGoogleMapsUrl(RestaurantDto restaurant)
+    {
+        return $"https://www.google.com/maps/search/?api=1&query={Uri.EscapeDataString(GetFullAddress(restaurant))}";
     }
 
     private bool IsFeedbackMatch(RestaurantDto restaurant)
@@ -255,7 +250,6 @@ else
     private void ClearFilters()
     {
         selectedCuisine = string.Empty;
-        selectedZipCode = string.Empty;
         restaurantNameFilter = string.Empty;
         feedbackSearch = string.Empty;
     }

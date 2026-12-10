@@ -1,5 +1,15 @@
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    min-height: 100%;
+}
+
+body {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(37, 140, 251, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 86% 14%, rgba(111, 66, 193, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 82% 84%, rgba(25, 135, 84, 0.14) 0%, transparent 36%),
+        linear-gradient(160deg, #f8fbff 0%, #f5f7fb 52%, #eef4ff 100%);
+    background-attachment: fixed;
 }
 
 h1:focus {

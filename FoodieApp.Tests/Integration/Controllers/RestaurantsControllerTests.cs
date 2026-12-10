@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using FoodieApp.Application.DTOs;
-using FoodieApp.Domain.Enums;
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
@@ -28,7 +27,7 @@ public class RestaurantsControllerTests : IClassFixture<WebApplicationFactory<Pr
         var createDto = new CreateRestaurantDto
         {
             Name = "Integration Test Restaurant",
-            Cuisine = Cuisine.Indian,
+            Cuisine = "Indian",
             StreetAddress = "123 Test Street",
             City = "Seattle",
             State = "WA",
@@ -54,7 +53,7 @@ public class RestaurantsControllerTests : IClassFixture<WebApplicationFactory<Pr
         var createDto = new CreateRestaurantDto
         {
             Name = "Get Test Restaurant",
-            Cuisine = Cuisine.Indian,
+            Cuisine = "Indian",
             StreetAddress = "456 Test Ave",
             City = "Seattle",
             State = "WA",
@@ -92,7 +91,7 @@ public class RestaurantsControllerTests : IClassFixture<WebApplicationFactory<Pr
         var createDto = new CreateRestaurantDto
         {
             Name = "Original Name",
-            Cuisine = Cuisine.Mediterranean,
+            Cuisine = "Mediterranean",
             StreetAddress = "789 Test Blvd",
             City = "Seattle",
             State = "WA",
@@ -104,7 +103,7 @@ public class RestaurantsControllerTests : IClassFixture<WebApplicationFactory<Pr
         var updateDto = new UpdateRestaurantDto
         {
             Name = "Updated Name",
-            Cuisine = Cuisine.Turkish,
+            Cuisine = "Turkish",
             StreetAddress = "789 Test Blvd",
             City = "Seattle",
             State = "WA",
@@ -118,7 +117,7 @@ public class RestaurantsControllerTests : IClassFixture<WebApplicationFactory<Pr
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var updated = await response.Content.ReadFromJsonAsync<RestaurantDto>();
         updated!.Name.Should().Be("Updated Name");
-        updated.Cuisine.Should().Be(Cuisine.Turkish);
+        updated.Cuisine.Should().Be("Turkish");
     }
 
     [Fact]
@@ -128,7 +127,7 @@ public class RestaurantsControllerTests : IClassFixture<WebApplicationFactory<Pr
         var createDto = new CreateRestaurantDto
         {
             Name = "To Delete",
-            Cuisine = Cuisine.BBQ,
+            Cuisine = "BBQ",
             StreetAddress = "999 Delete St",
             City = "Seattle",
             State = "WA",

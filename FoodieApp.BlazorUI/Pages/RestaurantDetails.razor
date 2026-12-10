@@ -1,5 +1,4 @@
 @page "/restaurants/{id}"
-@using FoodieApp.Domain.Enums
 @inject IRestaurantService RestaurantService
 @inject NavigationManager Navigation
 
@@ -43,10 +42,17 @@ else
                     </p>
                     <p class="mb-3">
                         <strong><i class="bi bi-geo-alt-fill text-danger"></i> Address:</strong><br />
-                        @GetFullAddress(restaurant)
+                        <a href="@GetGoogleMapsUrl(restaurant)" target="_blank" rel="noopener noreferrer">@GetFullAddress(restaurant)</a>
                     </p>
                 </div>
                 <div class="col-md-6">
+                    @if (!string.IsNullOrEmpty(restaurant.PhoneNumber))
+                    {
+                        <p class="mb-3">
+                            <strong><i class="bi bi-telephone"></i> Phone:</strong><br />
+                            @restaurant.PhoneNumber
+                        </p>
+                    }
                     @if (!string.IsNullOrEmpty(restaurant.Website))
                     {
                         <p class="mb-3">
@@ -78,18 +84,14 @@ else
     private RestaurantDto? restaurant;
     private bool isLoading = true;
 
-    private string GetCuisineDisplayName(Cuisine cuisine)
-    {
-        return cuisine switch
-        {
-            Cuisine.IceCream => "Ice Cream",
-            _ => cuisine.ToString()
-        };
-    }
-
     private static string GetFullAddress(RestaurantDto restaurant)
     {
         return $"{restaurant.StreetAddress}, {restaurant.City}, {restaurant.State} {restaurant.ZipCode}";
+    }
+
+    private static string GetGoogleMapsUrl(RestaurantDto restaurant)
+    {
+        return $"https://www.google.com/maps/search/?api=1&query={Uri.EscapeDataString(GetFullAddress(restaurant))}";
     }
 
     protected override async Task OnInitializedAsync()

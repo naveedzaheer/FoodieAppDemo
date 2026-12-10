@@ -1,5 +1,3 @@
-using FoodieApp.Domain.Enums;
-
 namespace FoodieApp.Domain.Entities;
 
 /// <summary>
@@ -25,7 +23,7 @@ public class Restaurant
     /// <summary>
     /// Type of cuisine served.
     /// </summary>
-    public Cuisine Cuisine { get; set; }
+    public string Cuisine { get; set; } = string.Empty;
 
     /// <summary>
     /// Street address of the restaurant.
@@ -53,6 +51,11 @@ public class Restaurant
     public string? Website { get; set; }
 
     /// <summary>
+    /// Restaurant phone number (optional).
+    /// </summary>
+    public string? PhoneNumber { get; set; }
+
+    /// <summary>
     /// General feedback or notes about the restaurant.
     /// </summary>
     public string FeedbackText { get; set; } = string.Empty;
@@ -66,4 +69,9 @@ public class Restaurant
     /// Date and time when the restaurant was last updated (UTC).
     /// </summary>
     public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
+
+    /// <summary>
+    /// Indicates whether the restaurant is soft-deleted.
+    /// </summary>
+    public bool IsDeleted { get; set; }
 }

@@ -1,5 +1,4 @@
 @page "/restaurants/create"
-@using FoodieApp.Domain.Enums
 @inject IRestaurantService RestaurantService
 @inject NavigationManager Navigation
 
@@ -23,13 +22,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">Cuisine Type *</label>
-                        <InputSelect class="form-select" @bind-Value="model.Cuisine">
-                            <option value="">-- Select Cuisine Type --</option>
-                            @foreach (var cuisine in Enum.GetValues<Cuisine>())
-                            {
-                                <option value="@cuisine">@GetCuisineDisplayName(cuisine)</option>
-                            }
-                        </InputSelect>
+                        <InputText class="form-control" @bind-Value="model.Cuisine" placeholder="e.g., Italian" />
                     </div>
 
                     <div class="mb-3">
@@ -58,6 +51,11 @@
                     </div>
 
                     <div class="mb-3">
+                        <label class="form-label">Phone Number (Optional)</label>
+                        <InputText class="form-control" @bind-Value="model.PhoneNumber" placeholder="e.g., (206) 555-0101" />
+                    </div>
+
+                    <div class="mb-3">
                         <label class="form-label">Feedback (Optional)</label>
                         <InputTextArea class="form-control" @bind-Value="model.FeedbackText" rows="3" placeholder="Share your thoughts about this restaurant..." />
                     </div>
@@ -83,15 +81,6 @@
 @code {
     private CreateRestaurantDto model = new();
     private bool isSubmitting = false;
-
-    private string GetCuisineDisplayName(Cuisine cuisine)
-    {
-        return cuisine switch
-        {
-            Cuisine.IceCream => "Ice Cream",
-            _ => cuisine.ToString()
-        };
-    }
 
     private async Task HandleSubmit()
     {
