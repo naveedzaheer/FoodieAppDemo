@@ -1,0 +1,17 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning",
+      "FoodieApp": "Information"
+    }
+  },
+  "AllowedHosts": "*",
+  "CosmosDb": {
+    "EndpointUri": "https://localhost:8081",
+    "PrimaryKey": "key-from-emulator-or-cosmos-account",
+    "DatabaseName": "FoodieAppDb",
+    "RestaurantsContainer": "restaurants",
+    "ReviewsContainer": "reviews"
+  }
+}

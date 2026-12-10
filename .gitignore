@@ -18,7 +18,6 @@
 # Configuration files
 **/appsettings*.json
 **/appsetting*.json
-**/*appsettings*.json
 /FoodieApp.ExcelSync/appsettings.json
 /FoodieApp.ExcelSync/appsettings-back.json
 /RestaurantImportMaster.xlsx

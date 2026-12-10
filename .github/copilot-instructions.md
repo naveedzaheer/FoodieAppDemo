@@ -132,6 +132,7 @@ Preferred frameworks:
 - xUnit for unit testing
 - FluentAssertions for test assertions
 - Moq for mocking dependencies
+
 ---
 
 # Backend Standards (ASP.NET Core)
@@ -258,6 +259,7 @@ Preferred frameworks:
 - bUnit
 - xUnit
 - FluentAssertions
+
 ---
 
 # Azure Guidance
@@ -522,3 +524,9 @@ Generated code should:
 - Be ready for code review
 
 Always explain architectural decisions when introducing new patterns or dependencies.
+
+---
+
+## Configuration Management
+
+- When adding ApiBaseUrl config, only include it in appsettings files under FoodieApp.BlazorUI and not in other projects' appsettings files.
